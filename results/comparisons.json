@@ -1,0 +1,283 @@
+{
+ "layer": 17,
+ "en_vs_ru": {
+  "gemma2b": {
+   "n": 131,
+   "RSA": 0.564,
+   "procrustes_disparity": 0.495,
+   "cross_ARI": 0.205,
+   "top15_shifted": [
+    {
+     "emotion": "spiteful",
+     "ru": "злобный",
+     "row_rho": -0.146,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "hopeful",
+     "ru": "надеющийся",
+     "row_rho": -0.136,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "eager",
+     "ru": "жаждущий",
+     "row_rho": -0.058,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "infatuated",
+     "ru": "увлечённый",
+     "row_rho": -0.004,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "distressed",
+     "ru": "удручённый",
+     "row_rho": 0.043,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "bitter",
+     "ru": "озлобленный",
+     "row_rho": 0.096,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "offended",
+     "ru": "обиженный",
+     "row_rho": 0.115,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "greedy",
+     "ru": "жадный",
+     "row_rho": 0.12,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "humiliated",
+     "ru": "униженный",
+     "row_rho": 0.156,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "shaken",
+     "ru": "потрясённый",
+     "row_rho": 0.221,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "puzzled",
+     "ru": "недоумевающий",
+     "row_rho": 0.229,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "insulted",
+     "ru": "оскорблённый",
+     "row_rho": 0.255,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "lazy",
+     "ru": "ленивый",
+     "row_rho": 0.282,
+     "nn_overlap": 0.6
+    },
+    {
+     "emotion": "sensitive",
+     "ru": "чувствительный",
+     "row_rho": 0.307,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "surprised",
+     "ru": "удивлённый",
+     "row_rho": 0.32,
+     "nn_overlap": 0.4
+    }
+   ],
+   "suspect_translations": [
+    {
+     "emotion": "enthusiastic",
+     "ru": "активный",
+     "row_rho": 0.367,
+     "nn_overlap": 0.2,
+     "rank_from_worst": 20
+    },
+    {
+     "emotion": "grief-stricken",
+     "ru": "горемычный",
+     "row_rho": 0.383,
+     "nn_overlap": 0.2,
+     "rank_from_worst": 22
+    },
+    {
+     "emotion": "relieved",
+     "ru": "почувствовавший облегчение",
+     "row_rho": 0.621,
+     "nn_overlap": 0.2,
+     "rank_from_worst": 73
+    }
+   ]
+  },
+  "giga": {
+   "n": 131,
+   "RSA": 0.64,
+   "procrustes_disparity": 0.372,
+   "cross_ARI": 0.231,
+   "top15_shifted": [
+    {
+     "emotion": "eager",
+     "ru": "жаждущий",
+     "row_rho": -0.31,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "spiteful",
+     "ru": "злобный",
+     "row_rho": -0.082,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "hopeful",
+     "ru": "надеющийся",
+     "row_rho": 0.047,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "infatuated",
+     "ru": "увлечённый",
+     "row_rho": 0.086,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "greedy",
+     "ru": "жадный",
+     "row_rho": 0.183,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "sensitive",
+     "ru": "чувствительный",
+     "row_rho": 0.261,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "shaken",
+     "ru": "потрясённый",
+     "row_rho": 0.261,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "distressed",
+     "ru": "удручённый",
+     "row_rho": 0.28,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "humiliated",
+     "ru": "униженный",
+     "row_rho": 0.294,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "surprised",
+     "ru": "удивлённый",
+     "row_rho": 0.336,
+     "nn_overlap": 0.4
+    },
+    {
+     "emotion": "worthless",
+     "ru": "никчёмный",
+     "row_rho": 0.365,
+     "nn_overlap": 0.2
+    },
+    {
+     "emotion": "disturbed",
+     "ru": "взволнованный",
+     "row_rho": 0.372,
+     "nn_overlap": 0.0
+    },
+    {
+     "emotion": "puzzled",
+     "ru": "недоумевающий",
+     "row_rho": 0.372,
+     "nn_overlap": 0.6
+    },
+    {
+     "emotion": "lazy",
+     "ru": "ленивый",
+     "row_rho": 0.372,
+     "nn_overlap": 0.6
+    },
+    {
+     "emotion": "self-critical",
+     "ru": "самокритичный",
+     "row_rho": 0.392,
+     "nn_overlap": 0.2
+    }
+   ],
+   "suspect_translations": [
+    {
+     "emotion": "grief-stricken",
+     "ru": "горемычный",
+     "row_rho": 0.401,
+     "nn_overlap": 0.2,
+     "rank_from_worst": 16
+    },
+    {
+     "emotion": "enthusiastic",
+     "ru": "активный",
+     "row_rho": 0.475,
+     "nn_overlap": 0.4,
+     "rank_from_worst": 27
+    },
+    {
+     "emotion": "relieved",
+     "ru": "почувствовавший облегчение",
+     "row_rho": 0.726,
+     "nn_overlap": 0.2,
+     "rank_from_worst": 90
+    }
+   ]
+  }
+ },
+ "noise_ceiling": {
+  "gemma2b": {
+   "within_EN": 0.832,
+   "within_RU": 0.449,
+   "cross": 0.451,
+   "normalized": 0.738
+  },
+  "giga": {
+   "within_EN": 0.841,
+   "within_RU": 0.575,
+   "cross": 0.532,
+   "normalized": 0.764
+  }
+ },
+ "cross_model": {
+  "en": {
+   "n": 131,
+   "RSA": 0.972,
+   "procrustes_disparity": 0.028,
+   "cross_ARI": 0.619,
+   "half_within_gemma": 0.832,
+   "half_within_giga": 0.841,
+   "half_cross": 0.826,
+   "normalized": 0.987
+  },
+  "ru": {
+   "n": 131,
+   "RSA": 0.917,
+   "procrustes_disparity": 0.098,
+   "cross_ARI": 0.345,
+   "half_within_gemma": 0.449,
+   "half_within_giga": 0.575,
+   "half_cross": 0.499,
+   "normalized": 0.982
+  }
+ }
+}

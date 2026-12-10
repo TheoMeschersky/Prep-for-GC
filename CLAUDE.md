@@ -50,6 +50,8 @@ bash scripts/remote/pull.sh                       # активации -> runs/g
 ## Эталоны для проверки
 - Gemma EN (Colab): PC1 19,89%, valence r 0,706, arousal r 0,685, self-ARI 0,529;
   Gemma RU: PC1 13,06%, valence r 0,600, arousal r 0,546, self-ARI 0,448.
+- GigaChat EN (C, 10.12.2026): PC1 19,63%, valence 0,783, arousal 0,681, self-ARI 0,575;
+  GigaChat RU (D): PC1 16,61%, valence 0,724, arousal 0,589, self-ARI 0,453.
 - Автор, 2B base, 171 эмоция × 1200: PC1 31,62 / 12,75 / 11,52; valence 0,711; arousal 0,499; self-ARI 0,717.
 
 ## Git

@@ -11,7 +11,7 @@
 | C | GigaChat3-10B-A1.8B-base | EN | vast.ai, L40S 46 ГБ |
 | D | GigaChat3-10B-A1.8B-base | RU | vast.ai, L40S 46 ГБ |
 
-**Итоги: [results/report.md](results/report.md).**
+**Итоги: [results/report.md](results/report.md), выводы: [results/conclusions.md](results/conclusions.md).**
 
 ## Что где лежит
 

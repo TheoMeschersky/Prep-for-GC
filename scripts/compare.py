@@ -136,7 +136,7 @@ def write_report(cmp: dict) -> None:
             for r in cmp["en_vs_ru"][m]["suspect_translations"]))
     text = f"""# Итоги: векторы эмоций EN/RU, слой {L}
 
-Генерируется `scripts/compare.py`. 131 эмоция, 20 историй на эмоцию (10 тем × 2), очистка 50% дисперсии нейтральных.
+Генерируется `scripts/compare.py`. Интерпретация: [conclusions.md](conclusions.md). 131 эмоция, 20 историй на эмоцию (10 тем × 2), очистка 50% дисперсии нейтральных.
 
 ## Запуски
 
