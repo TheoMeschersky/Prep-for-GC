@@ -15,8 +15,10 @@ TransformerLens (он не поддерживает DeepseekV3 / GigaChat):
 
 Запуск возобновляемый: готовые файлы пропускаются, запись атомарная (.tmp -> rename).
 
-Пример (на сервере):
+Примеры (на сервере):
   python -m emotion_ru.extract_hf --lang en --corpora data/corpora --run runs/giga_en
+  python -m emotion_ru.extract_hf --lang ru_only --run runs/giga_ru \
+      --act-subdir activations_ru_only --skip-neutral        # «исключительно русские» эмоции
 """
 from __future__ import annotations
 
@@ -97,7 +99,7 @@ def read_jsonl(path: Path) -> list[dict]:
 
 def run(args) -> None:
     corpora = Path(args.corpora) / args.lang
-    act = Path(args.run) / "data" / "activations"
+    act = Path(args.run) / "data" / args.act_subdir
     act.mkdir(parents=True, exist_ok=True)
 
     stories = read_jsonl(corpora / "stories.jsonl")
@@ -106,6 +108,8 @@ def run(args) -> None:
         groups.setdefault(s["emotion"], []).append(i)
     todo = [e for e in groups if not (act / f"{e}__canonical.pt").exists()]
     neutral_path = act / "neutral.pt"
+    if args.skip_neutral:  # дополнительные эмоции: очистка берёт neutral.pt основного запуска
+        neutral_path = Path(args.run) / "data" / "activations" / "neutral.pt"
     print(f"[{args.lang}] историй {len(stories)}, эмоций {len(groups)}, осталось {len(todo)}; "
           f"neutral {'готов' if neutral_path.exists() else 'нет'}", flush=True)
     if not todo and neutral_path.exists():
@@ -117,7 +121,9 @@ def run(args) -> None:
                 bos_token_id=ex.tok.bos_token_id,
                 transformers=__import__("transformers").__version__, torch=torch.__version__,
                 started=datetime.now(timezone.utc).isoformat())
-    (Path(args.run) / "extract_meta.json").write_text(json.dumps(meta, indent=1))
+    meta_path = Path(args.run) / ("extract_meta.json" if args.act_subdir == "activations"
+                                  else f"extract_meta_{args.act_subdir}.json")
+    meta_path.write_text(json.dumps(meta, indent=1))
 
     t0 = time.time()
     for k, e in enumerate(todo, 1):
@@ -141,15 +147,19 @@ def run(args) -> None:
 
     meta.update(finished=datetime.now(timezone.utc).isoformat(), n_truncated=ex.n_truncated,
                 minutes=round((time.time() - t0) / 60, 1))
-    (Path(args.run) / "extract_meta.json").write_text(json.dumps(meta, indent=1))
+    meta_path.write_text(json.dumps(meta, indent=1))
     print(f"[{args.lang}] DONE за {meta['minutes']} мин; обрезано текстов: {ex.n_truncated}", flush=True)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--lang", required=True, choices=["en", "ru"])
+    ap.add_argument("--lang", required=True, help="папка корпуса в --corpora: en, ru или ru_only")
     ap.add_argument("--corpora", default="data/corpora")
     ap.add_argument("--run", required=True, help="например runs/giga_en")
+    ap.add_argument("--act-subdir", default="activations",
+                    help="куда писать активации внутри <run>/data (для ru_only: activations_ru_only)")
+    ap.add_argument("--skip-neutral", action="store_true",
+                    help="не считать neutral.pt (берётся из <run>/data/activations)")
     ap.add_argument("--model", default=MODEL_ID)
     ap.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float32"])
     ap.add_argument("--max-tokens", type=int, default=None,

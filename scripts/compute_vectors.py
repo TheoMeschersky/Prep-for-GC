@@ -1,16 +1,21 @@
-"""Векторы эмоций и анализ одного запуска (пайплайн v3, раздел 5.3; для Gemma — раздел 4, ячейка 4).
+"""Векторы эмоций, сводки и рисунки запусков GigaChat (пайплайн v3, разделы 5.3 и 9).
 
-Для каждого run (например giga_en):
-  runs/<run>/data/activations/*.pt  ->  compute_emotion_vectors (emotion_probes)  ->  runs/<run>/data/vectors/canonical.pt
-  pca_summary на L17 (основной) и L18 (устойчивость), k компонент очистки на L17,
-  рисунки results/<run>_{cosine,pca,umap,rm}.png, сводка results/<run>_summary.json.
+  runs/giga_<lang>/data/activations/*.pt -> compute_emotion_vectors (emotion_probes)
+                                         -> runs/giga_<lang>/data/vectors/canonical.pt
+  pca_summary на L17 (основной) и L18 (устойчивость), число PC очистки на L17
+  -> results/giga_<lang>_summary.json
 
-Запуск:  .venv/bin/python scripts/compute_vectors.py giga_en giga_ru
-         --no-recompute  — взять уже готовый canonical.pt (так проверяются запуски Gemma из Colab)
+Рисунки results/giga_<lang>_{cosine,pca,umap,rm}.png. Косинусные матрицы обоих языков
+построены в одном порядке эмоций (кластеризация EN-запуска), поэтому сравниваются клетка в клетку.
+
+«Исключительно русские» эмоции (data/ru_only_emotions.csv, активации в
+runs/giga_ru/data/activations_ru_only/): векторы по правилу раздела 9 (src/emotion_ru/extra.py),
+положение в геометрии -> results/giga_ru_only.json; на RU-рисунках они выделены красным.
+
+Запуск:  .venv/bin/python scripts/compute_vectors.py
 """
 from __future__ import annotations
 
-import argparse
 import json
 import sys
 from pathlib import Path
@@ -20,64 +25,100 @@ import torch
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from emotion_ru.analysis_lib import figures, load_vectors, pca_summary  # noqa: E402
+from emotion_ru import extra as X  # noqa: E402
+from emotion_ru.analysis_lib import load_vectors, pca_summary  # noqa: E402
+from emotion_ru.plots import cosine_aligned, linkage_order, pca_umap_rm  # noqa: E402
 
 LAYER, LAYER_ROBUST = 17, 18
-TITLES = {"gemma2b": "Gemma-2-2B", "giga": "GigaChat3-10B"}
+MODEL = "ai-sage/GigaChat3-10B-A1.8B-base"
+TITLE = "GigaChat3-10B"
+RESULTS = REPO / "results"
+
+emos = pd.read_csv(REPO / "data/emotions.csv")
+IDS = list(emos.id_en.str.strip())
+RU = dict(zip(IDS, emos.ru.str.strip()))
+extra_csv = pd.read_csv(REPO / "data/ru_only_emotions.csv")
+EXTRA_KEYS = list(extra_csv.key)
+RU.update(dict(zip(extra_csv.key, extra_csv.ru)))
 
 
 def n_clean_pcs(neutral: torch.Tensor, layer: int, target: float = 0.50) -> int:
     """Сколько PC нейтральных диалогов вычитает очистка на слое (как project_out_top_pcs)."""
-    X = neutral[:, layer].float()
-    S = torch.linalg.svd(X - X.mean(0, keepdim=True), full_matrices=False).S
+    Xn = neutral[:, layer].float()
+    S = torch.linalg.svd(Xn - Xn.mean(0, keepdim=True), full_matrices=False).S
     r = (S**2) / (S**2).sum()
     return int((torch.cumsum(r, 0) >= target).nonzero()[0].item()) + 1
 
 
-def process(run: str, recompute: bool) -> dict:
+def vectors(lang: str) -> Path:
+    """compute_emotion_vectors из emotion_probes (без изменений) для 131 основной эмоции."""
     from emotion_probes.config import Config
     from emotion_probes.probes import compute_emotion_vectors, save_vectors
 
-    emos = pd.read_csv(REPO / "data/emotions.csv")
-    ids = list(emos.id_en.str.strip())
-    ru = dict(zip(ids, emos.ru.str.strip()))
-    model, lang = run.rsplit("_", 1)
-    cfg = Config(model_name=model, device="cpu", dtype="float32", emotion_subset=ids,
-                 project_root=REPO / "runs" / run)
-    vec_path = cfg.vectors_dir / "canonical.pt"
+    cfg = Config(model_name=MODEL, device="cpu", dtype="float32", emotion_subset=IDS,
+                 project_root=REPO / "runs" / f"giga_{lang}")
+    n_files = sum((cfg.activations_dir / f"{e}__canonical.pt").exists() for e in IDS)
+    assert n_files == len(IDS), f"giga_{lang}: {n_files} файлов активаций из {len(IDS)}"
     neutral = torch.load(cfg.activations_dir / "neutral.pt", weights_only=False)
+    save_vectors(compute_emotion_vectors(cfg.activations_dir, neutral, cfg), cfg)
+    return cfg.vectors_dir / "canonical.pt"
 
-    if recompute or not vec_path.exists():
-        n_files = len(list(cfg.activations_dir.glob("*__canonical.pt")))
-        assert n_files == len(ids), f"{run}: {n_files} файлов активаций, ожидалось {len(ids)}"
-        vec = compute_emotion_vectors(cfg.activations_dir, neutral, cfg)
-        save_vectors(vec, cfg)
 
+def summary(lang: str, vec_path: Path) -> dict:
     E, V = load_vectors(vec_path, layer=LAYER)
-    assert len(E) == len(ids), f"{run}: {len(E)} эмоций в векторах"
+    assert len(E) == len(IDS)
     s = pca_summary(E, V)
     s["layer"] = LAYER
     with open(REPO / f"data/corpora/{lang}/stories.jsonl", encoding="utf-8") as f:
         s["n_stories"] = sum(1 for line in f if line.strip())
+    neutral = torch.load(REPO / f"runs/giga_{lang}/data/activations/neutral.pt", weights_only=False)
     s["n_neutral"] = int(neutral.shape[0])
     s["k_clean_pcs_L17"] = n_clean_pcs(neutral, LAYER)
-    E18, V18 = load_vectors(vec_path, layer=LAYER_ROBUST)
-    s["L18"] = pca_summary(E18, V18)
-    title = f"{TITLES.get(model, model)} {lang.upper()} L{LAYER}"
-    figures(E, V, title, str(REPO / "results" / run), labels=ru if lang == "ru" else None)
-    (REPO / "results" / f"{run}_summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1))
+    s["L18"] = pca_summary(*load_vectors(vec_path, layer=LAYER_ROBUST))
+    (RESULTS / f"giga_{lang}_summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1))
     return s
 
 
+def ru_only() -> tuple[list[str], "np.ndarray"] | None:
+    """Векторы «исключительно русских» эмоций на L17 и их описание -> results/giga_ru_only.json."""
+    run = REPO / "runs/giga_ru"
+    if not all((run / "data/activations_ru_only" / f"{k}__canonical.pt").exists() for k in EXTRA_KEYS):
+        print("нет активаций activations_ru_only: новые эмоции пропущены")
+        return None
+    main, extra = X.extra_vectors(run, IDS, EXTRA_KEYS)
+    torch.save({"emotions": EXTRA_KEYS, "vectors": extra, "rule": "mean - grand_mean(131 main), "
+                "then project_out_top_pcs(neutral RU, 0.5)"}, run / "data/vectors/ru_only.pt")
+    E, V = load_vectors(run / "data/vectors/canonical.pt", LAYER)
+    order = [IDS.index(e) for e in E]
+    assert float((main[order, LAYER].numpy() - V).__abs__().max()) < 1e-5, "правило раздела 9 ≠ canonical.pt"
+    Xl = extra[:, LAYER].numpy()
+    out = {"layer": LAYER, "n_stories": {k: 20 for k in EXTRA_KEYS},
+           **X.describe(E, V, EXTRA_KEYS, Xl, RU),
+           "axes_stability": X.stability(E, V, Xl),
+           "split_half": X.reliability(run, IDS, EXTRA_KEYS, LAYER, REPO / "data/corpora")}
+    (RESULTS / "giga_ru_only.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    return EXTRA_KEYS, Xl
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("runs", nargs="+", help="например giga_en giga_ru")
-    ap.add_argument("--no-recompute", action="store_true")
-    a = ap.parse_args()
-    (REPO / "results").mkdir(exist_ok=True)
-    for run in a.runs:
-        s = process(run, recompute=not a.no_recompute)
-        print(run, json.dumps(s, ensure_ascii=False))
+    RESULTS.mkdir(exist_ok=True)
+    paths = {lang: vectors(lang) for lang in ["en", "ru"]}
+    for lang, p in paths.items():
+        print(lang, json.dumps(summary(lang, p), ensure_ascii=False))
+    extra = ru_only()
+
+    En, Ven = load_vectors(paths["en"], LAYER)
+    order = linkage_order(En, Ven)  # единый порядок для обеих матриц
+    (RESULTS / "cosine_order.json").write_text(json.dumps(order, indent=0))
+    for lang in ["en", "ru"]:
+        E, V = load_vectors(paths[lang], LAYER)
+        lab = RU if lang == "ru" else None
+        ex = extra if lang == "ru" else None
+        name = f"{TITLE} {lang.upper()} L{LAYER}"
+        cosine_aligned(E, V, order, f"{name}: cosine (порядок эмоций EN-запуска"
+                       + ("; новые слова в конце" if ex else "") + ")",
+                       RESULTS / f"giga_{lang}_cosine.png", labels=lab, extra=ex)
+        pca_umap_rm(E, V, name, str(RESULTS / f"giga_{lang}"), labels=lab, extra=ex)
     return 0
 
 

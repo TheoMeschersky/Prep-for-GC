@@ -1,0 +1,7 @@
+# Извлечение активаций GigaChat на GPU (≥ 40 ГБ; мы использовали NVIDIA L40S 46 ГБ).
+# transformers 5.x не загружает конфиг GigaChat3 (routed_scaling_factor int вместо float).
+torch==2.15.0
+transformers==4.57.6
+accelerate==1.16.0
+safetensors
+tqdm

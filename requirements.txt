@@ -1,0 +1,13 @@
+# Локальный анализ (CPU), Python 3.10–3.12. Плюс пакет emotion_probes:
+#   git clone https://github.com/adamhollowell/emotion_probes external/emotion_probes
+#   git -C external/emotion_probes checkout 9a6c5323b492557f7d8436ddc05ba9b305c6ed55
+#   pip install -e external/emotion_probes
+torch==2.15.0
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+matplotlib==3.11.2
+umap-learn==0.6.0
+pymorphy3==2.0.6
+anthropic>=0.40      # только для scripts/generate_stories.py

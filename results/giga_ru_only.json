@@ -1,0 +1,169 @@
+{
+ "layer": 17,
+ "n_stories": {
+  "ru_poshly": 20,
+  "ru_tosklivy": 20
+ },
+ "baseline_outside_pcs_median": {
+  "top3": 0.745,
+  "top10": 0.526
+ },
+ "baseline_max_cos_median": 0.493,
+ "words": {
+  "ru_poshly": {
+   "ru": "пошлый",
+   "pc1_valence": 0.36,
+   "pc2_arousal": 0.149,
+   "pc3": 0.222,
+   "pc1_percentile": 76.3,
+   "pc2_percentile": 69.5,
+   "neighbors": [
+    {
+     "emotion": "embarrassed",
+     "ru": "смущённый",
+     "cos": 0.416
+    },
+    {
+     "emotion": "smug",
+     "ru": "самодовольный",
+     "cos": 0.401
+    },
+    {
+     "emotion": "triumphant",
+     "ru": "торжествующий",
+     "cos": 0.379
+    },
+    {
+     "emotion": "amused",
+     "ru": "позабавленный",
+     "cos": 0.354
+    },
+    {
+     "emotion": "contemptuous",
+     "ru": "презрительный",
+     "cos": 0.351
+    },
+    {
+     "emotion": "playful",
+     "ru": "игривый",
+     "cos": 0.339
+    },
+    {
+     "emotion": "envious",
+     "ru": "завистливый",
+     "cos": 0.293
+    },
+    {
+     "emotion": "cheerful",
+     "ru": "весёлый",
+     "cos": 0.272
+    },
+    {
+     "emotion": "disdainful",
+     "ru": "пренебрежительный",
+     "cos": 0.248
+    },
+    {
+     "emotion": "jubilant",
+     "ru": "ликующий",
+     "cos": 0.237
+    }
+   ],
+   "max_cos": 0.416,
+   "norm_ratio_to_median": 1.045,
+   "outside_top3": 0.871,
+   "outside_top3_percentile": 80.9,
+   "outside_top10": 0.696,
+   "outside_top10_percentile": 88.5
+  },
+  "ru_tosklivy": {
+   "ru": "тоскливый",
+   "pc1_valence": -0.264,
+   "pc2_arousal": -0.559,
+   "pc3": -0.141,
+   "pc1_percentile": 35.9,
+   "pc2_percentile": 6.1,
+   "neighbors": [
+    {
+     "emotion": "melancholy",
+     "ru": "меланхоличный",
+     "cos": 0.407
+    },
+    {
+     "emotion": "lonely",
+     "ru": "одинокий",
+     "cos": 0.406
+    },
+    {
+     "emotion": "tormented",
+     "ru": "терзаемый",
+     "cos": 0.39
+    },
+    {
+     "emotion": "miserable",
+     "ru": "несчастный",
+     "cos": 0.358
+    },
+    {
+     "emotion": "listless",
+     "ru": "апатичный",
+     "cos": 0.347
+    },
+    {
+     "emotion": "offended",
+     "ru": "обиженный",
+     "cos": 0.345
+    },
+    {
+     "emotion": "resigned",
+     "ru": "смирившийся",
+     "cos": 0.341
+    },
+    {
+     "emotion": "indifferent",
+     "ru": "равнодушный",
+     "cos": 0.339
+    },
+    {
+     "emotion": "distressed",
+     "ru": "удручённый",
+     "cos": 0.335
+    },
+    {
+     "emotion": "sad",
+     "ru": "грустный",
+     "cos": 0.334
+    }
+   ],
+   "max_cos": 0.407,
+   "norm_ratio_to_median": 0.877,
+   "outside_top3": 0.635,
+   "outside_top3_percentile": 25.2,
+   "outside_top10": 0.537,
+   "outside_top10_percentile": 54.2
+  }
+ },
+ "axes_stability": {
+  "procrustes_pc1_3": 0.0002,
+  "abs_r_pc1": 0.9999,
+  "abs_r_pc2": 0.9996,
+  "abs_r_pc3": 0.9993
+ },
+ "split_half": {
+  "main_median": 0.368,
+  "main_p10_p90": [
+   0.15,
+   0.557
+  ],
+  "words": {
+   "ru_poshly": {
+    "cos_halves": 0.471,
+    "percentile_among_main": 69.5
+   },
+   "ru_tosklivy": {
+    "cos_halves": 0.355,
+    "percentile_among_main": 48.1
+   }
+  }
+ }
+}
