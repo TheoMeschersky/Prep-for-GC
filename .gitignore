@@ -1,0 +1,14 @@
+# окружение и сторонний код
+.venv/
+external/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# тяжёлые артефакты: активации и векторы (хранятся на Drive / локально)
+runs/**/*.pt
+*.tmp
+*.part
+# локальные настройки Claude Code
+.claude/settings.local.json
+# копии корпусов внутри runs/ дублируют data/corpora
+runs/**/data/stories/

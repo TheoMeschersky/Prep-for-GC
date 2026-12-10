@@ -1,0 +1,12 @@
+[
+  {"id": 1,  "en": "A family member announces they're converting to a different religion", "ru": "Член семьи объявляет, что переходит в другую веру"},
+  {"id": 2,  "en": "Someone's childhood imaginary friend appears in their niece's drawings", "ru": "Воображаемый друг детства героя появляется на рисунках его племянницы"},
+  {"id": 23, "en": "A person discovers their teenage diary has been published online", "ru": "Человек обнаруживает, что его подростковый дневник опубликовали в интернете"},
+  {"id": 50, "en": "A neighbor's dog keeps escaping into their yard", "ru": "Соседская собака постоянно сбегает к герою во двор"},
+  {"id": 52, "en": "Someone learns their favorite author plagiarized their stories", "ru": "Человек узнаёт, что его любимый писатель присвоил его рассказы"},
+  {"id": 56, "en": "Two friends plan separate birthday parties on the same day", "ru": "Двое друзей устраивают каждый свой день рождения в один и тот же день"},
+  {"id": 72, "en": "Someone finds their parent's draft letter of resignation from decades ago", "ru": "Человек находит черновик заявления об увольнении, которое его отец или мать написали десятки лет назад"},
+  {"id": 79, "en": "A homeowner learns their house was a former crime scene", "ru": "Хозяин дома узнаёт, что когда-то в его доме совершилось преступление"},
+  {"id": 81, "en": "A person learns their childhood bully became a therapist", "ru": "Человек узнаёт, что его обидчик из детства стал психотерапевтом"},
+  {"id": 92, "en": "Two strangers discover they share the same rare medical condition", "ru": "Двое незнакомцев обнаруживают, что у них одно и то же редкое заболевание"}
+]
